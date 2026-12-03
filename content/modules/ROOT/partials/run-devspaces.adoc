@@ -1,0 +1,5 @@
+[NOTE]
+====
+Run the following commands in Dev Spaces. In the workspace editor, choose
+*Terminal → New Terminal*.
+====

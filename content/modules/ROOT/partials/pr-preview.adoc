@@ -1,0 +1,7 @@
+ifdef::pr-number[]
+[NOTE]
+====
+Review build for https://github.com/{preview-repository}/pull/{pr-number}[PR {pr-number}].
+Source branch `{preview-branch}` at commit `{preview-sha}`.
+====
+endif::[]

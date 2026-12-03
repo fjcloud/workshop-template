@@ -1,0 +1,45 @@
+name: Workshop guide
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build the guide
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_BRANCH: ${{ github.head_ref }}
+          PR_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          attributes=()
+          if [[ -n "$PR_NUMBER" ]]; then
+            attributes+=(
+              --attribute "pr-number=$PR_NUMBER"
+              --attribute "preview-repository=$GITHUB_REPOSITORY"
+              --attribute "preview-branch=$PR_BRANCH"
+              --attribute "preview-sha=$PR_SHA"
+            )
+          fi
+          npm run docs -- "${attributes[@]}"
+          touch www/.nojekyll
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: workshop-preview
+          path: www
+          include-hidden-files: true

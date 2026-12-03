@@ -1,0 +1,4 @@
+[NOTE]
+====
+Run the following commands in the terminal connected to your lab cluster.
+====

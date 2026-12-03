@@ -1,0 +1,23 @@
+site:
+  title: OpenShift Workshop Starter
+  start_page: modules::index.adoc
+
+content:
+  sources:
+    - url: .
+      start_path: content
+
+ui:
+  supplemental_files:
+    - path: img/favicon.ico
+      contents: ./content/supplemental-ui/img/favicon.ico
+  bundle:
+    url: https://github.com/rhpds/rhdp_showroom_theme/releases/download/v0.0.1/ui-bundle.zip
+
+runtime:
+  cache_dir: .cache/antora
+  log:
+    failure_level: warn
+
+output:
+  dir: www

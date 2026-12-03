@@ -1,0 +1,16 @@
+= OpenShift Workshop Starter
+
+include::partial$pr-preview.adoc[]
+
+Verify that you can reach your assigned OpenShift cluster and read resources
+in your lab project. This gives you a known starting point for the workshop.
+
+Set aside about five minutes. You need an assigned project and a terminal
+with `oc` and `jq`. By the end, you will know which account and project
+to use for the labs.
+
+Open the console with the details from your facilitator. If the terminal
+needs a login, choose *Copy login command* from the console user menu and use
+it in the terminal. Use the project name supplied with your lab.
+
+Continue to xref:verify-access.adoc[Lab 1 — Verify your access].

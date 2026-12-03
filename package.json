@@ -1,0 +1,11 @@
+{
+  "name": "openshift-workshop-template",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "docs": "antora generate --clean antora-playbook.yml"
+  },
+  "devDependencies": {
+    "antora": "3.2.3"
+  }
+}

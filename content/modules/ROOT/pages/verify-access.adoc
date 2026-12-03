@@ -1,0 +1,47 @@
+= Lab 1 — Verify your access
+
+include::partial$pr-preview.adoc[]
+
+== Goal
+
+Check which user the CLI is using and confirm that it can read pods in the
+assigned project. This makes it easier to diagnose permission errors in later
+exercises.
+
+Allow about five minutes.
+
+include::partial$run-cluster.adoc[]
+
+[source,bash,role=execute]
+----
+# Show the active user.
+oc whoami
+# Show the connected cluster API.
+oc whoami --show-server
+----
+
+Check that both values match the access details for your lab. If login has
+expired, use the console's *Copy login command* and run the checks again.
+
+[source,bash,role=execute]
+----
+# Set the project supplied by your facilitator.
+read -r -p 'Assigned project: ' PROJECT
+# Expect yes for read access to pods in this project.
+oc auth can-i list pods -n "$PROJECT"
+----
+
+If the result is `no`, verify the user and project with your facilitator.
+
+[source,bash,role=execute]
+----
+# Fail if the cluster request fails, even when jq formats the output.
+set -o pipefail
+# Use the confirmed permission and display the count as JSON.
+oc get pods -n "$PROJECT" -o json | jq '{pods: (.items | length)}'
+----
+
+== Checkpoint
+
+Your CLI shows the expected user and cluster. The final command reports a
+`pods` count. An empty project returns zero.

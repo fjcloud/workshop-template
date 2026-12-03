@@ -1,0 +1,9 @@
+name: modules
+title: OpenShift Workshop Starter
+version: master
+nav:
+  - modules/ROOT/nav.adoc
+asciidoc:
+  attributes:
+    page-pagination: true
+    experimental: true

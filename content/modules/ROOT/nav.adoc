@@ -1,0 +1,2 @@
+* xref:index.adoc[Workshop overview]
+* xref:verify-access.adoc[Lab 1 — Verify your access]
